@@ -1,0 +1,168 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name='vehicle'>
+    <pose>0 0 0.15 0 0 0</pose>
+
+    <!-- ============================================================ -->
+    <!--  BODY                                                         -->
+    <!-- ============================================================ -->
+    <link name='base_link'>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.1</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.1</iyy><iyz>0</iyz><izz>0.1</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Central body disc -->
+      <visual name='body'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><cylinder><radius>0.12</radius><length>0.06</length></cylinder></geometry>
+        <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+      </visual>
+      <collision name='collision'>
+        <geometry><cylinder><radius>0.12</radius><length>0.06</length></cylinder></geometry>
+      </collision>
+
+      <!-- Arm: Front-Right (+X+Y diagonal) -->
+      <visual name='arm_fr'>
+        <pose>0.13 -0.13 0 0 0 -0.785</pose>
+        <geometry><box><size>0.38 0.04 0.03</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Arm: Front-Left (+X-Y diagonal) -->
+      <visual name='arm_fl'>
+        <pose>0.13 0.13 0 0 0 0.785</pose>
+        <geometry><box><size>0.38 0.04 0.03</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Arm: Rear-Right (-X+Y diagonal) -->
+      <visual name='arm_rr'>
+        <pose>-0.13 -0.13 0 0 0 0.785</pose>
+        <geometry><box><size>0.38 0.04 0.03</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Arm: Rear-Left (-X-Y diagonal) -->
+      <visual name='arm_rl'>
+        <pose>-0.13 0.13 0 0 0 -0.785</pose>
+        <geometry><box><size>0.38 0.04 0.03</size></box></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Rotor disc: Front-Right -->
+      <visual name='rotor_fr'>
+        <pose>0.25 -0.25 0.02 0 0 0</pose>
+        <geometry><cylinder><radius>0.10</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.1 0.6 1.0 0.6</ambient><diffuse>0.1 0.6 1.0 0.6</diffuse></material>
+      </visual>
+
+      <!-- Rotor disc: Front-Left -->
+      <visual name='rotor_fl'>
+        <pose>0.25 0.25 0.02 0 0 0</pose>
+        <geometry><cylinder><radius>0.10</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.1 0.6 1.0 0.6</ambient><diffuse>0.1 0.6 1.0 0.6</diffuse></material>
+      </visual>
+
+      <!-- Rotor disc: Rear-Right -->
+      <visual name='rotor_rr'>
+        <pose>-0.25 -0.25 0.02 0 0 0</pose>
+        <geometry><cylinder><radius>0.10</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.1 0.6 1.0 0.6</ambient><diffuse>0.1 0.6 1.0 0.6</diffuse></material>
+      </visual>
+
+      <!-- Rotor disc: Rear-Left -->
+      <visual name='rotor_rl'>
+        <pose>-0.25 0.25 0.02 0 0 0</pose>
+        <geometry><cylinder><radius>0.10</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.1 0.6 1.0 0.6</ambient><diffuse>0.1 0.6 1.0 0.6</diffuse></material>
+      </visual>
+
+      <!-- Front marker so heading direction is visible (red nose) -->
+      <visual name='nose'>
+        <pose>0.13 0 0 0 0 0</pose>
+        <geometry><sphere><radius>0.03</radius></sphere></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+      </visual>
+
+      <!-- LiDAR sensor -->
+      <sensor name='gpu_lidar' type='gpu_lidar'>
+        <pose>0 0 0.08 0 0 0</pose>
+        <topic>scan</topic>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>640</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range><min>0.1</min><max>10.0</max></range>
+        </lidar>
+      </sensor>
+    </link>
+
+    <!-- ============================================================ -->
+    <!--  WHEELS  (hidden under ground, purely for DiffDrive physics)  -->
+    <!-- ============================================================ -->
+    <link name='left_wheel'>
+      <pose>0 0.25 0 -1.5707 0 0</pose>
+      <inertial><mass>0.1</mass><inertia>
+        <ixx>0.001</ixx><ixy>0</ixy><ixz>0</ixz>
+        <iyy>0.001</iyy><iyz>0</iyz><izz>0.001</izz>
+      </inertia></inertial>
+      <!-- No visual — wheels are invisible, drone floats above ground -->
+      <collision name='collision'>
+        <geometry><cylinder><radius>0.1</radius><length>0.02</length></cylinder></geometry>
+      </collision>
+    </link>
+
+    <link name='right_wheel'>
+      <pose>0 -0.25 0 -1.5707 0 0</pose>
+      <inertial><mass>0.1</mass><inertia>
+        <ixx>0.001</ixx><ixy>0</ixy><ixz>0</ixz>
+        <iyy>0.001</iyy><iyz>0</iyz><izz>0.001</izz>
+      </inertia></inertial>
+      <collision name='collision'>
+        <geometry><cylinder><radius>0.1</radius><length>0.02</length></cylinder></geometry>
+      </collision>
+    </link>
+
+    <joint name='left_wheel_joint' type='revolute'>
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
+    </joint>
+
+    <joint name='right_wheel_joint' type='revolute'>
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
+    </joint>
+
+    <!-- ============================================================ -->
+    <!--  DRIVE PLUGIN                                                 -->
+    <!-- ============================================================ -->
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.5</wheel_separation>
+      <wheel_radius>0.1</wheel_radius>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+
+  </model>
+</sdf>
